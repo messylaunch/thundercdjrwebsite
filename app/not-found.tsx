@@ -3,7 +3,7 @@ import Container from "@/components/ui/Container";
 
 export default function NotFound() {
   return (
-    <div className="bg-storm bg-grid py-32 text-paper">
+    <div className="bg-storm py-32 text-paper">
       <Container className="flex flex-col items-center gap-6 text-center">
         <p className="font-display text-8xl font-bold text-volt">404</p>
         <h1 className="font-display text-3xl font-bold uppercase tracking-tight sm:text-4xl">

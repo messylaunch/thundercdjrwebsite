@@ -5,10 +5,22 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useState,
   type ReactNode,
 } from "react";
+
+// Hydration must win the race against any descendant's mount-time effect
+// (e.g. a VDP page calling addRecentlyViewed on mount) — React fires ALL
+// layout effects in a commit before ANY passive effects, regardless of tree
+// depth, so reading localStorage in a layout effect here guarantees it
+// always runs before a child's plain useEffect can call a context action
+// and have that update clobbered by this hydration read. useLayoutEffect
+// never actually fires during SSR, but referencing it directly still logs a
+// harmless "does nothing on the server" warning during the server render —
+// fall back to useEffect there to keep the server render warning-free.
+const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 export interface SavedSearch {
   id: string;
@@ -57,7 +69,7 @@ export function GarageProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<GarageState>(EMPTY_STATE);
   const [hydrated, setHydrated] = useState(false);
 
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
       if (raw) {

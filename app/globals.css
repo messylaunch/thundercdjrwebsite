@@ -63,12 +63,21 @@
 }
 
 @layer utilities {
+  /* Self-contained: bakes the grid texture + glow + base color into one
+     declaration so it can never be partially clobbered by a second utility
+     class overriding the `background-image`/`background-color` shorthand. */
   .bg-storm {
-    background:
+    background-color: var(--color-ink);
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
       radial-gradient(ellipse 90% 60% at 50% -10%, rgba(255, 209, 0, 0.16), transparent 60%),
       radial-gradient(ellipse 60% 50% at 100% 0%, rgba(36, 84, 255, 0.25), transparent 60%),
       linear-gradient(180deg, var(--color-ink) 0%, #0d1017 100%);
+    background-size: 40px 40px, 40px 40px, auto, auto, auto;
   }
+  /* Deprecated alias kept for safety — bg-storm now includes the grid texture,
+     so this is a no-op when used alongside it and only matters standalone. */
   .bg-grid {
     background-image:
       linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
