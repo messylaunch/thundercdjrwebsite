@@ -1,0 +1,35 @@
+import type { Vehicle } from "@/lib/types";
+
+// Placeholder — replaced with full ~30 vehicle sample set in the content pass.
+export const inventory: Vehicle[] = [
+  {
+    id: "v1",
+    slug: "2026-jeep-wrangler-rubicon",
+    year: 2026,
+    make: "Jeep",
+    model: "Wrangler",
+    trim: "Rubicon",
+    bodyStyle: "SUV",
+    condition: "New",
+    price: 52995,
+    msrp: 55210,
+    mileage: 8,
+    exteriorColor: "Firecracker Red",
+    exteriorColorHex: "#B5241E",
+    interiorColor: "Black",
+    drivetrain: "4WD",
+    engine: "3.6L V6",
+    transmission: "8-Speed Automatic",
+    fuelType: "Gasoline",
+    mpgCity: 17,
+    mpgHighway: 23,
+    seating: 4,
+    stockNumber: "T10234",
+    vin: "1C4HJXFG0RW000001",
+    daysOnLot: 4,
+    badges: ["New Arrival", "Employee Pick"],
+    features: ["Removable Doors", "Off-Road Package", "8.4-inch Touchscreen"],
+    highlights: ["Rock-Trac 4WD system", "33-inch off-road tires"],
+    description: "Placeholder record.",
+  },
+];

@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  /* ---- Brand palette ----
+     ink   = near-black surfaces (hero/nav/footer/CTA bands)
+     paper = white content surfaces
+     fog   = soft light surface for section contrast
+     volt  = electric yellow, the primary "pop" accent (CTAs, logo bolt)
+     charge= electric blue, secondary accent (links, new/info badges)
+     signal= red, reserved for price-drop / limited / sale badges only
+  */
+  --color-ink: #0a0c10;
+  --color-ink-soft: #14181f;
+  --color-ink-line: #262b35;
+
+  --color-paper: #ffffff;
+  --color-fog: #f4f5f7;
+  --color-mist: #e5e7eb;
+
+  --color-volt: #ffd100;
+  --color-volt-dark: #e0b400;
+  --color-volt-ink: #221a00;
+
+  --color-charge: #2454ff;
+  --color-charge-dark: #17389e;
+  --color-charge-light: #e8edff;
+
+  --color-signal: #ff3b30;
+  --color-signal-dark: #c8241a;
+  --color-signal-light: #ffe9e7;
+
+  --font-display: var(--font-oswald), "Arial Narrow", sans-serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-pop: 6px 6px 0 0 var(--color-ink);
+  --shadow-pop-sm: 4px 4px 0 0 var(--color-ink);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-mist);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+  ::selection {
+    background-color: var(--color-volt);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-charge);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .bg-storm {
+    background:
+      radial-gradient(ellipse 90% 60% at 50% -10%, rgba(255, 209, 0, 0.16), transparent 60%),
+      radial-gradient(ellipse 60% 50% at 100% 0%, rgba(36, 84, 255, 0.25), transparent 60%),
+      linear-gradient(180deg, var(--color-ink) 0%, #0d1017 100%);
+  }
+  .bg-grid {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .clip-bolt {
+    clip-path: polygon(58% 0, 20% 55%, 45% 55%, 32% 100%, 82% 40%, 55% 40%);
+  }
+}
